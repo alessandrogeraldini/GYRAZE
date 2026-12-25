@@ -636,7 +636,8 @@ void Figen(double ***ffarr, double **Uminmuarr, double **muarr, int num_spec, do
 						u += 0.0001;
 					else 
 						u -= 0.0001;
-					normalization =  sqrt(2.0)*(1 + erf(u/sqrt(2.0)))*(1.0+u*u) + sqrt(2.0/M_PI)*u*exp(-0.5*u*u);
+					// normalization = (2/sqrt(pi)) * integral of v^2 exp(-(v-u)^2/2) over v > 0, so that the density is 1
+					normalization =  sqrt(2.0)*(1 + erf(u/sqrt(2.0)))*(1.0+u*u) + (2.0/sqrt(M_PI))*u*exp(-0.5*u*u);
 					//printf("normalization = %f\n", normalization);
 					chodura = sqrt(2.0)*(1+erf(u/sqrt(2.0)))/(normalization);
 					//flow = ( 0.5*(1+0.5*u*u)*exp(-0.5*u*u) + (1.5 + 0.5*u*u)*(sqrt(M_PI/2.0)*u/2.0)*(1 + erf(u/sqrt(2.0))))*4.0/sqrt(2.0*M_PI)/normalization;
@@ -662,7 +663,7 @@ void Figen(double ***ffarr, double **Uminmuarr, double **muarr, int num_spec, do
 		if (coldelectrons == 0) {
 			if ( TioverTe[n] <= 1.0 ) 
 				//normalization =  (1 + erf(u/sqrt(2.0)))*(1.0+u*u) + sqrt(2.0/M_PI)*u*exp(-0.5*u*u);
-				normalization =  sqrt(2.0)*(1 + erf(u/sqrt(2.0)))*(1.0+u*u) + sqrt(2.0/M_PI)*u*exp(-0.5*u*u);
+				normalization =  sqrt(2.0)*(1 + erf(u/sqrt(2.0)))*(1.0+u*u) + (2.0/sqrt(M_PI))*u*exp(-0.5*u*u);
 				//normalization =  (1 + erf(u))*(1.0+2.0*u*u) + (2.0/sqrt(M_PI))*u*exp(-u*u);
 			else
 				//normalization =  2.0*(sqrt(M_PI*u) - M_PI*exp(1/u)*(1-erf(1/sqrt(u))))/(2.0*u*sqrt(u));
@@ -755,7 +756,7 @@ void Figenerate(struct distfuncDKGK *FiGK, int num_spec, double *nioverne, doubl
 						u += 0.0001;
 					else 
 						u -= 0.0001;
-					normalization =  sqrt(2.0)*(1 + erf(u/sqrt(2.0)))*(1.0+u*u) + sqrt(2.0/M_PI)*u*exp(-0.5*u*u);
+					normalization =  sqrt(2.0)*(1 + erf(u/sqrt(2.0)))*(1.0+u*u) + (2.0/sqrt(M_PI))*u*exp(-0.5*u*u);
 					//printf("normalization = %f\n", normalization);
 					chodura = sqrt(2.0)*(1+erf(u/sqrt(2.0)))/(normalization);
 					//flow = ( 0.5*(1+0.5*u*u)*exp(-0.5*u*u) + (1.5 + 0.5*u*u)*(sqrt(M_PI/2.0)*u/2.0)*(1 + erf(u/sqrt(2.0))))*4.0/sqrt(2.0*M_PI)/normalization;
@@ -781,7 +782,7 @@ void Figenerate(struct distfuncDKGK *FiGK, int num_spec, double *nioverne, doubl
 		if (coldelectrons == 0) {
 			if ( TioverTe[n] <= 1.0 ) 
 				//normalization =  (1 + erf(u/sqrt(2.0)))*(1.0+u*u) + sqrt(2.0/M_PI)*u*exp(-0.5*u*u);
-				normalization =  sqrt(2.0)*(1 + erf(u/sqrt(2.0)))*(1.0+u*u) + sqrt(2.0/M_PI)*u*exp(-0.5*u*u);
+				normalization =  sqrt(2.0)*(1 + erf(u/sqrt(2.0)))*(1.0+u*u) + (2.0/sqrt(M_PI))*u*exp(-0.5*u*u);
 				//normalization =  (1 + erf(u))*(1.0+2.0*u*u) + (2.0/sqrt(M_PI))*u*exp(-u*u);
 			else
 				//normalization =  2.0*(sqrt(M_PI*u) - M_PI*exp(1/u)*(1-erf(1/sqrt(u))))/(2.0*u*sqrt(u));
