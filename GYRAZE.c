@@ -1826,7 +1826,8 @@ i=0;
 		printf("2.0*(ionmomfluxDS0 - ionmomfluxDSinfty) = %f\n", 2.0*(ionmomfluxDS0 - ionmomfluxDSinf));
 		//phiDS0corr = -0.5*v_cutDS*v_cutDS + 1.5*gamma_DS*gamma_DS;
 		//EW = gamma_DS*sqrt((M_PI/2.0)*exp(-0.5*v_cutDS*v_cutDS)/(1.0+erf(sqrt(0.5)*v_cutDS)) - 1.0 + exp(-0.5*v_cutDS*v_cutDS) + 0.5*v_cutDS*v_cutDS); // + gamma_DS*1.25*exp(-0.5*v_cutDS*v_cutDS)/(1.0+erf(sqrt(0.5)*v_cutDS));
-		EW = gamma_DS*sqrt( (M_PI/2.0) )*gamma_DS*exp(phiDS0corr)/(1.0+erf(sqrt(-phiDS0corr))) + gamma_DS*sqrt(2.0*(ionmomfluxDS0 + elmomfluxDS0 - ionmomfluxDSinf - elmomfluxDSinf)); // + gamma_DS*1.25*exp(-0.5*v_cutDS*v_cutDS)/(1.0+erf(sqrt(0.5)*v_cutDS));
+		// momentum balance in units of n_inf*T_e: ionfluxes returns the ion part in units of n_inf*T_i, hence TioverTe[0]
+		EW = gamma_DS*sqrt( (M_PI/2.0) )*gamma_DS*exp(phiDS0corr)/(1.0+erf(sqrt(-phiDS0corr))) + gamma_DS*sqrt(2.0*(TioverTe[0]*ionmomfluxDS0 + elmomfluxDS0 - TioverTe[0]*ionmomfluxDSinf - elmomfluxDSinf)); // + gamma_DS*1.25*exp(-0.5*v_cutDS*v_cutDS)/(1.0+erf(sqrt(0.5)*v_cutDS));
 		printf("EW = %f\n", EW/gamma_DS);
 		if (EW != EW)  {
 			printf("WARNING: the model wall electric field calculation is giving a NaN (from the square root of a negative number). This probably means that the electric field is very close to zero. Therefore, set EW to zero.\n");
@@ -2375,13 +2376,13 @@ i=0;
 		ionfluxes(alpha, TioverTe[0], &ionmomfluxDSinf, &ionmomfluxDS0, &Bohm, phiDS0corr, phi_grid[0], dist_i_GK[0], mu_i[0], U_i[0], vy_i_wall[0], mu_i_op[0], chiM_i[0], twopidmudvy_i[0], size_mu_i[0], size_U_i[0], size_op_i[0]); 
 		elmomfluxDS0 = exp(-0.5*v_cutDS*v_cutDS)/(1.0+erf(sqrt(-phiDS0corr)));
 		elmomfluxDSinf = 1.0 - (2.0/sqrt(M_PI))*exp(phiDS0corr)*sqrt(-phiDS0corr)/(1.0+erf(sqrt(-phiDS0corr))) ;
-		EW = gamma_DS*sqrt( (M_PI/2.0) )*gamma_DS*exp(phiDS0corr)/(1.0+erf(sqrt(-phiDS0corr))) + gamma_DS*sqrt(2.0*(ionmomfluxDS0 + elmomfluxDS0 - ionmomfluxDSinf - elmomfluxDSinf)); // + gamma_DS*1.25*exp(-0.5*v_cutDS*v_cutDS)/(1.0+erf(sqrt(0.5)*v_cutDS));
+		EW = gamma_DS*sqrt( (M_PI/2.0) )*gamma_DS*exp(phiDS0corr)/(1.0+erf(sqrt(-phiDS0corr))) + gamma_DS*sqrt(2.0*(TioverTe[0]*ionmomfluxDS0 + elmomfluxDS0 - TioverTe[0]*ionmomfluxDSinf - elmomfluxDSinf)); // + gamma_DS*1.25*exp(-0.5*v_cutDS*v_cutDS)/(1.0+erf(sqrt(0.5)*v_cutDS));
 		snprintf(fpstr, 150, "%s/modwallEfield.txt", dirname);
 		fp = fopen(fpstr, "w");
 		if (fp == NULL) {
 			printf("error when opening file %s\n", fpstr);
 		}
-		fprintf(fp, "%f %f\n", EW/gamma_DS, sqrt(2.0*(ionmomfluxDS0 + elmomfluxDS0 - ionmomfluxDSinf - elmomfluxDSinf)));
+		fprintf(fp, "%f %f\n", EW/gamma_DS, sqrt(2.0*(TioverTe[0]*ionmomfluxDS0 + elmomfluxDS0 - TioverTe[0]*ionmomfluxDSinf - elmomfluxDSinf)));
 		fclose(fp);
 	// Print potential and density profiles to files
 	}
