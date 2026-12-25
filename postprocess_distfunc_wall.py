@@ -224,7 +224,7 @@ if plotspeedangle==1:
 				J = np.sqrt(2.0*E)*np.sin(theta)
 				#J = np.sqrt(2.0*E)*np.sin(theta)/vz
 				if (wall == 1):
-					fval = fWall(vx, vy, vz, phiDS0)*J
+					fval = fWall(vx, vy, vz, phiDS0/TiovTe)*J
 					fWfull[i][j].append(fval)
 					intgrd.append(fval)
 				else:
@@ -311,7 +311,7 @@ if plotEthetaphi==1:
 				vx = np.sqrt(2.0*E)*np.cos(theta)
 				J  = np.sqrt(2.0*E)*np.sin(theta)
 				if (wall == 1):
-					fphi.append(fWall(vx, vy, vz, phiDS0)*J)
+					fphi.append(fWall(vx, vy, vz, phiDS0/TiovTe)*J)
 				else:
 					fphi.append(fDSE(vx, vy, vz)*J)
 
